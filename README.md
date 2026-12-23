@@ -21,7 +21,7 @@ Analysis code for the accompanying manuscript.
 
 Human spatial and multi-omic data are deposited in the National Genomics Data Center under BioProjects `PRJCA068416` and `PRJCA068638`. Associated OMIX accessions are `OMIX018434`, `OMIX018461`, `OMIX018469` and `OMIX018470`.
 
-External immunotherapy datasets: `GSE243013`, `GSE169246`.
+External immunotherapy datasets: `GSE243013`, `GSE207422`.
 
 ## Project paths
 
