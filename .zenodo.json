@@ -1,0 +1,22 @@
+{
+  "title": "Lung Cancer TLS Spatial Analysis",
+  "description": "Core R and Python code for the COMMUNE framework, atlas construction, spatial delineation of tertiary lymphoid structures, and tumor-topology analysis accompanying the manuscript.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Zhang, Zhongmin"
+    },
+    {
+      "name": "Tian, Luyi"
+    }
+  ],
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "COMMUNE",
+    "tertiary lymphoid structures",
+    "spatial transcriptomics",
+    "cell-cell communication",
+    "lung cancer"
+  ]
+}
