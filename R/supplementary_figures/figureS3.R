@@ -1,4 +1,6 @@
 PROJECT_ROOT <- normalizePath(Sys.getenv("TLS_PROJECT_ROOT", unset = "."), winslash = "/", mustWork = FALSE)
+output_dir <- file.path(PROJECT_ROOT, "results")
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 library(readr)
 library(dplyr)
 library(tidyr)
@@ -21,7 +23,7 @@ library(data.table)
 library(dplyr)
 library(ggplot2)
 library(ggrastr)
-in_dir <- file.path(PROJECT_ROOT, "泛癌S", "整理", "髓系细胞", "单核巨噬细胞", "绘制umap")
+in_dir <- file.path(PROJECT_ROOT, "data")
 df <- fread(file.path(in_dir, "单核巨噬细胞_obs_umap.csv"))
 table(df$celltype_3)
 celltype3_cols <- c(
@@ -140,7 +142,7 @@ p <- ggplot(df, aes(umap_1, umap_2, colour = celltype_3)) +
     plot.margin = margin(10, 30, 10, 10)
   )
 print(p)
-ggsave(file.path(in_dir, "Figure1A_fromCSV_celltype3_fixed_colors.pdf"),
+ggsave(file.path(output_dir, "Figure3A_monocyte_macrophage_fromCSV_celltype3_fixed_colors.pdf"),
        p, width = 9, height = 6)
 table(df$celltype_2)
 celltype2_cols <- c(
@@ -218,7 +220,7 @@ library(data.table)
 library(dplyr)
 library(ggplot2)
 library(ggrastr)
-in_dir <- file.path(PROJECT_ROOT, "泛癌S", "h5ad", "髓系细胞", "树突状细胞", "绘制umap")
+in_dir <- file.path(PROJECT_ROOT, "data")
 df <- fread(file.path(in_dir, "树突状细胞_obs_umap.csv"))
 table(df$celltype_3)
 celltype3_cols <- c(
@@ -317,7 +319,7 @@ p <- ggplot(df, aes(umap_1, umap_2, colour = celltype_3)) +
     plot.margin = margin(10, 30, 10, 10)
   )
 print(p)
-ggsave(file.path(in_dir, "Figure1A_fromCSV_celltype3_fixed_colors.pdf"),
+ggsave(file.path(output_dir, "Figure3A_dendritic_fromCSV_celltype3_fixed_colors.pdf"),
        p, width = 9, height = 6)
 table(df$celltype_2)
 celltype2_cols <- c(

@@ -1,4 +1,6 @@
 PROJECT_ROOT <- normalizePath(Sys.getenv("TLS_PROJECT_ROOT", unset = "."), winslash = "/", mustWork = FALSE)
+output_dir <- file.path(PROJECT_ROOT, "results")
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 library(dplyr)
 library(ggplot2)
 library(cowplot)
@@ -46,7 +48,7 @@ my36colors <- c(
   "#CCE0F5", "#CCC9E6", "#625D9E", "#68A180", "#3A6963",
   "#968175"
 )
-obs_file <- "/data/beifen/zhongmin/泛癌S/h5ad/189数据/combined_adata_innerobs.csv"
+obs_file <- file.path(PROJECT_ROOT, "data", "combined_adata_innerobs.csv")
 metadata <- read.csv(
   obs_file,
   row.names = 1,
@@ -285,7 +287,7 @@ final_plot <- plot_grid(
 )
 print(final_plot)
 ggsave(
-  filename = "tissue_distribution_with_barplot_AI_editable.pdf",
+  filename = file.path(output_dir, "tissue_distribution_with_barplot_AI_editable.pdf"),
   plot = final_plot,
   device = grDevices::cairo_pdf,
   width = 16,
@@ -293,7 +295,7 @@ ggsave(
   units = "in"
 )
 ggsave(
-  filename = "tissue_distribution_with_barplot_high_resolution.png",
+  filename = file.path(output_dir, "tissue_distribution_with_barplot_high_resolution.png"),
   plot = final_plot,
   width = 16,
   height = 14,
@@ -302,7 +304,7 @@ ggsave(
 )
 if (requireNamespace("svglite", quietly = TRUE)) {
   ggsave(
-    filename = "tissue_distribution_with_barplot_AI_editable.svg",
+    filename = file.path(output_dir, "tissue_distribution_with_barplot_AI_editable.svg"),
     plot = final_plot,
     device = svglite::svglite,
     width = 16,
@@ -332,7 +334,7 @@ library(tidyr)
 library(ggplot2)
 library(scales)
 library(grid)
-obs_file <- "/data/beifen/zhongmin/泛癌S/h5ad/189数据/combined_adata_innerobs.csv"
+obs_file <- file.path(PROJECT_ROOT, "data", "combined_adata_innerobs.csv")
 metadata <- read.csv(obs_file, row.names = 1, check.names = TRUE)
 required_cols <- c("group", "celltype_1")
 missing_cols <- setdiff(required_cols, colnames(metadata))
@@ -499,7 +501,7 @@ p <- ggplot(comp_df, aes(x = group, y = perc, fill = celltype_1)) +
     )
   )
 print(p)
-save_dir <- dirname(obs_file)
+save_dir <- output_dir
 ggsave(
   filename = file.path(save_dir, "stacked_barplot_topjournal_no_border.pdf"),
   plot = p,
@@ -534,7 +536,7 @@ library(ggplot2)
 library(dplyr)
 library(Seurat)
 library(scales)
-pbmc = readRDS("/data/beifen/zhongmin/泛癌S/h5ad/189数据/combined_adata_inner_提取10分之一.rds")
+pbmc = readRDS(file.path(PROJECT_ROOT, "data", "combined_adata_inner_提取10分之一.rds"))
 celltype_cols <- c(
   "T cells"             = "#E5D2DD",
   "Monocyte_macrophage" = "#53A85F",
@@ -680,5 +682,5 @@ data$id <- factor(data$id, levels = rev(ctype_order))
 data <- data[!is.na(data$id), ]
 plot2_transposed <- create_bubble_plot_method2_transposed(data, celltype_cols, cluster10Marker)
 print(plot2_transposed)
-ggsave("/data/beifen/zhongmin/泛癌S/h5ad/189数据/绘制umap/bubble_plot_method2_transposed.pdf",
+ggsave(file.path(save_dir, "bubble_plot_method2_transposed.pdf"),
        plot2_transposed, width = 13, height = 9)

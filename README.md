@@ -30,7 +30,7 @@ External immunotherapy datasets: `GSE243013`, `GSE169246`.
 
 ## Project paths
 
-Set `TLS_PROJECT_ROOT` environment variable to the directory containing input data.
+Set `TLS_PROJECT_ROOT` to the project directory. Input files are read from `data/`, and outputs are written to `results/`.
 
 ## License
 

@@ -1,4 +1,6 @@
 PROJECT_ROOT <- normalizePath(Sys.getenv("TLS_PROJECT_ROOT", unset = "."), winslash = "/", mustWork = FALSE)
+output_dir <- file.path(PROJECT_ROOT, "results")
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 library(Seurat)
 library(Matrix)
 library(readr)
@@ -51,7 +53,7 @@ theme_set(
       )
     )
 )
-obs_file <- "/data/beifen/zhongmin/泛癌S/h5ad/189数据/combined_adata_innerobs.csv"
+obs_file <- file.path(PROJECT_ROOT, "data", "combined_adata_innerobs.csv")
 metadata <- read.csv(obs_file, row.names = 1, check.names = TRUE)
 colnames(metadata) <- trimws(colnames(metadata))
 required_cols <- c("cancer", "group")
@@ -261,7 +263,7 @@ final_plot <- plot_grid(
 )
 print(final_plot)
 ggsave(
-  filename = "group_distribution_with_barplot_AI_editable.pdf",
+  filename = file.path(output_dir, "group_distribution_with_barplot_AI_editable.pdf"),
   plot = final_plot,
   device = cairo_pdf,
   width = 10,
@@ -269,7 +271,7 @@ ggsave(
   units = "in"
 )
 ggsave(
-  filename = "group_distribution_with_barplot_high_resolution.png",
+  filename = file.path(output_dir, "group_distribution_with_barplot_high_resolution.png"),
   plot = final_plot,
   width = 14,
   height = 8,
@@ -278,7 +280,7 @@ ggsave(
 )
 if (requireNamespace("svglite", quietly = TRUE)) {
   ggsave(
-    filename = "group_distribution_with_barplot_AI_editable.svg",
+    filename = file.path(output_dir, "group_distribution_with_barplot_AI_editable.svg"),
     plot = final_plot,
     device = svglite::svglite,
     width = 14,

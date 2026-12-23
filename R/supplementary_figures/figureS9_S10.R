@@ -1,4 +1,6 @@
 PROJECT_ROOT <- normalizePath(Sys.getenv("TLS_PROJECT_ROOT", unset = "."), winslash = "/", mustWork = FALSE)
+output_dir <- file.path(PROJECT_ROOT, "results")
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 library(registry)
 library(registry)
 library(cluster)
@@ -7,7 +9,7 @@ library(dplyr)
 library(NMF)
 library(reshape2)
 library(ComplexHeatmap)
-obs_file <- file.path(PROJECT_ROOT, "泛癌S", "NMF", "基质免疫样本2", "samples_with_Immune cells_其他另外一种.csv")#group列有NA值
+obs_file <- file.path(PROJECT_ROOT, "data", "samples_with_Immune cells_其他另外一种.csv")#group列有NA值
 info <- read.csv(obs_file, row.names = 1, check.names = TRUE)
 table(info$tissue_organ)
 sample.info = info
@@ -41,9 +43,9 @@ ratio[is.na(ratio)] <- 0
 scale_ratio <- apply(ratio, MARGIN = 2, function(x) (x-min(x))/(max(x)-min(x)))
 scale_ratio <- as.data.frame(scale_ratio)
 scale_ratio <- t(scale_ratio)
-estim.coad <- readRDS(file.path(PROJECT_ROOT, "泛癌S", "NMF", "基质免疫样本2", "nmf_result.rds"))
+estim.coad <- readRDS(file.path(PROJECT_ROOT, "data", "nmf_result.rds"))
 plot(estim.coad)
-nmf.rank5 = readRDS(file.path(PROJECT_ROOT, "泛癌S", "NMF", "基质免疫样本2", "nmf.rank6.rds"))
+nmf.rank5 = readRDS(file.path(PROJECT_ROOT, "data", "nmf.rank6.rds"))
 plot(nmf.rank5)
 index <- extractFeatures(nmf.rank5, "max")  # change the order of the index
 new.index <- list()
@@ -215,14 +217,14 @@ hp <- Heatmap(
   border = NA
 )
 draw(hp)
-Cairo::CairoPDF(file.path(PROJECT_ROOT, "泛癌S", "NMF", "基质免疫样本2", "cell_heatmap6.pdf"), width = 20, height = 15)
+Cairo::CairoPDF(file.path(output_dir, "cell_heatmap6.pdf"), width = 20, height = 15)
 draw(hp, heatmap_legend_side = "right", annotation_legend_side = "right")
 dev.off()
 library(ggplot2)
 heatmap_grob <- grid::grid.grab()
 heatmap_ggplot <- cowplot::ggdraw() + cowplot::draw_grob(heatmap_grob)
-ggsave(heatmap_ggplot, filename = file.path(PROJECT_ROOT, "泛癌S", "NMF", "基质免疫样本2", "cell_heatmap6.png"), width = 30, height = 20, dpi = 300, device = 'png', bg = '#FFFFFF')
-ggsave(heatmap_ggplot, filename = file.path(PROJECT_ROOT, "泛癌S", "NMF", "基质免疫样本2", "cell_heatmap6.pdf"), width = 30, height = 20, dpi = 300, device = 'pdf', bg = '#FFFFFF')
+ggsave(heatmap_ggplot, filename = file.path(output_dir, "cell_heatmap6.png"), width = 30, height = 20, dpi = 300, device = 'png', bg = '#FFFFFF')
+ggsave(heatmap_ggplot, filename = file.path(output_dir, "cell_heatmap6.pdf"), width = 30, height = 20, dpi = 300, device = 'pdf', bg = '#FFFFFF')
 table(info.matrix$group.x, useNA = "ifany")
 info.matrix <- info.matrix[!is.na(info.matrix$group.x), ]
 library(dplyr)
