@@ -95,7 +95,6 @@ def choose_samples(
                 f"Group {group!r} has only {len(candidates)} eligible samples; "
                 f"requested {samples_per_group}."
             )
-        # Prefer diverse samples, but randomize ties reproducibly.
         candidates["tie_break"] = rng.random(len(candidates))
         candidates = candidates.sort_values(
             ["n_celltypes", "total_cells", "tie_break"],
@@ -195,8 +194,6 @@ def write_gzipped_mtx(matrix: sparse.spmatrix, output: Path) -> None:
 
 def main() -> None:
     args = parse_args()
-    # anndata 0.10 writes NumPy-backed strings, whereas pandas 3 defaults to
-    # Arrow-backed strings that this anndata release cannot serialize.
     pd.options.future.infer_string = False
     input_path = Path(args.input).resolve()
     output_dir = Path(args.output_dir).resolve()
